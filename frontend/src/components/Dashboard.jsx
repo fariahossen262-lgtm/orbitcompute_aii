@@ -4,11 +4,12 @@ function Dashboard() {
   const [dashboardData, setDashboardData] = useState(null);
 
   useEffect(() => {
-    fetch("http://127.0.0.1:5000/api/dashboard")
+    fetch("https://your-render-url.onrender.com/api/dashboard")
       .then((res) => res.json())
-      .then((data) => {
-        setDashboardData(data);
-      })
+     .then((data) => {
+  console.log("Dashboard API Data:", data);
+  setDashboardData(data);
+})
       .catch((err) => console.error(err));
   }, []);
 
