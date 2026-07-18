@@ -16,7 +16,7 @@ import RocketCursor from "./components/RocketCursor";
 function App() {
   const [apiStatus, setApiStatus] = useState("Checking...");
   useEffect(() => {
-  fetch("http://127.0.0.1:5000/api/health")
+  fetch("https://orbitcompute-ai-1.onrender.com/api/health")
     .then((res) => res.json())
     .then((data) => {
       setApiStatus(data.message);

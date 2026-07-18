@@ -4,7 +4,7 @@ function Dashboard() {
   const [dashboardData, setDashboardData] = useState(null);
 
   useEffect(() => {
-    fetch("https://your-render-url.onrender.com/api/dashboard")
+    fetch("https://orbitcompute-ai-1.onrender.com/api/dashboard")
       .then((res) => res.json())
      .then((data) => {
   console.log("Dashboard API Data:", data);
