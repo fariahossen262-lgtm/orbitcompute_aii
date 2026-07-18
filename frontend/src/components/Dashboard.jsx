@@ -20,6 +20,7 @@ function Dashboard() {
       <div className="dashboard-container">
         {/* GPU Cluster Status */}
         <div className="dashboard-card">
+          
           <h3>⚡ GPU Cluster Status</h3>
 
           <div className="status">
