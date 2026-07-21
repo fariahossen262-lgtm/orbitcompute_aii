@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 function Dashboard() {
+<<<<<<< HEAD
   const [dashboardData, setDashboardData] = useState(null);
   const [satellites, setSatellites] = useState([]);
 
@@ -21,73 +22,94 @@ function Dashboard() {
       setSatellites(data);
     })
     .catch((err) => console.error(err));
+=======
+
+  const [objectInfo, setObjectInfo] = useState({
+    object: "--",
+    confidence: "--",
+    time: "--",
+  });
+
+  const [decision, setDecision] = useState("--");
+
+  useEffect(() => {
+  fetch("http://127.0.0.1:5000/api/predict", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      satellite: "SAT-001",
+    }),
+  })
+    .then((res) => res.json())
+    .then((data) => {
+  setObjectInfo({
+  object: data.satellite,
+  confidence: data.collision_probability,
+  time: data.time,
+});
+
+  setDecision(data.recommended_action);
+});
+
+>>>>>>> 57502d1 (Integrate React dashboard with Flask prediction API)
 }, []);
 
   return (
+  
+  
     <section className="dashboard">
       <h2>OrbitCompute AI Dashboard</h2>
 
       <div className="dashboard-container">
-        {/* GPU Cluster Status */}
+
         <div className="dashboard-card">
-          
-          <h3>⚡ GPU Cluster Status</h3>
-
-          <div className="status">
-            <span>GPU Node 01</span>
-            <span>82%</span>
-          </div>
-
-          <div className="progress">
-            <div className="bar one"></div>
-          </div>
-
-          <div className="status">
-            <span>GPU Node 02</span>
-            <span>65%</span>
-          </div>
-
-          <div className="progress">
-            <div className="bar two"></div>
-          </div>
+          <h3>🎥 Live Video</h3>
+          <p>Live Camera Feed</p>
         </div>
 
-        {/* Active Missions */}
         <div className="dashboard-card">
-          <h3>🛰 Active Missions</h3>
-
-          <p>Satellite Data Processing</p>
-          <p>Space Traffic Prediction</p>
-          <p>Orbit Analysis Running</p>
+          <h3>📦 Object Information</h3>
+          <p>Object: {objectInfo.object}</p>
+<p>Confidence: {objectInfo.confidence}</p>
+<p>Time: {objectInfo.time}</p>
         </div>
 
-        {/* AI Scheduler */}
         <div className="dashboard-card">
-          <h3>🧠 AI Scheduler</h3>
+  <h3>🤖 AI Decision</h3>
+  <p>{decision}</p>
+</div>
 
-          <div className="ai-status">
-            Optimizing Resources...
-          </div>
-
-          <p>Status: Active</p>
+        <div className="dashboard-card">
+          <h3>💻 GPU Status</h3>
+          <p>GPU Usage: --</p>
+          <p>Memory: --</p>
         </div>
 
-        {/* Live System Data */}
         <div className="dashboard-card">
-          <h3>📊 Live System Data</h3>
+          <h3>📋 Detection History</h3>
 
-          {dashboardData ? (
-            <>
-              <p>⚡ GPU Usage: {dashboardData.gpu_usage}</p>
-              <p>🛰 Active Jobs: {dashboardData.active_jobs}</p>
-              <p>☄ High Risk Objects: {dashboardData.high_risk_objects}</p>
-              <p>📡 Cluster Load: {dashboardData.cluster_load}</p>
-              <p>💰 Cost Saved: {dashboardData.estimated_cost_saved}</p>
-            </>
-          ) : (
-            <p>Loading...</p>
-          )}
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Object</th>
+                <th>Decision</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>--</td>
+                <td>--</td>
+                <td>--</td>
+              </tr>
+            </tbody>
+          </table>
+
         </div>
+
       </div>
       <div className="dashboard-card">
   <h3>🛰 Live Satellites</h3>
