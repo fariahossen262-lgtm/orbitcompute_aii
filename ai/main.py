@@ -1,10 +1,24 @@
-import cv2
-from tracker import track
-from speed import calculate_speed
-from distance import calculate_distance
-from model.risk_model import predict_risk
-from decision import make_decision
+import os
+import sys
 
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
+
+
+import cv2
+from ai.tracker import track
+from ai.speed import calculate_speed
+from ai.distance import calculate_distance
+from ai.model.risk_model import predict_risk
+from ai.decision import make_decision
+from backend.database.db import (
+    save_detection,
+    save_job,
+    save_gpu_status,
+    save_alert,
+    update_dashboard,
+    save_satellite,
+)
 
 # Open webcam
 cap = cv2.VideoCapture(0)
@@ -71,6 +85,14 @@ while True:
 
 
             speeds.append(speed)
+            save_satellite(
+                satellite_name=f"SAT-{obj_id}",
+                orbit_type="LEO",
+                altitude=500.0,
+                velocity=float(speed),
+                collision_risk="UNKNOWN",
+                status="ACTIVE"
+            )
 
 
             print(
@@ -125,14 +147,62 @@ while True:
                         ttc
                     )
 
-
-
+                    
                     # Decision Engine
                     decision = make_decision(risk)
 
+                    # Save Detection History to Database
+                    save_detection(
+                        satellite_1=f"SAT-{ids[i]}",
+                        satellite_2=f"SAT-{ids[j]}",
+                        distance=float(distance),
+                        relative_speed=float(relative_speed),
+                        ttc=float(ttc),
+                        collision_risk=risk,
+                        decision=decision,
+                        priority=risk
+                    )
+                    # Save Job Queue
+                    save_job(
+                        satellite_1=f"SAT-{ids[i]}",
+                        satellite_2=f"SAT-{ids[j]}",
+                        priority=risk,
+                        collision_risk=risk,
+                        gpu_required=1,
+                        assigned_gpu="GPU-0",
+                        status="Queued"
+                    )
+                    # Save GPU Status
+                    save_gpu_status(
+                        gpu_name="GPU-0",
+                        utilization=65.0,
+                        memory_used=4.2,
+                        temperature=58.0,
+                        status="ACTIVE"
+                    )
+                    update_dashboard(
+                        gpu_usage="65%",
+                        active_jobs=1,
+                        high_risk_objects=1 if risk in ["HIGH", "CRITICAL"] else 0,
+                        cluster_load="MEDIUM",
+                        estimated_cost_saved="$120"
+                    )
+                    # Save Alert
+                    if risk in ["HIGH", "CRITICAL"]:
 
+                        save_alert(
+                            alert_type="Collision Warning",
+                            message=(
+                                f"Possible collision between "
+                                f"SAT-{ids[i]} and SAT-{ids[j]}"
+                            ),
+                            severity=risk
+                    )
+                    
+                    
 
                     print("\n" + "=" * 50)
+
 
 
                     print(

@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 
 function Dashboard() {
   const [dashboardData, setDashboardData] = useState(null);
+  const [satellites, setSatellites] = useState([]);
 
   useEffect(() => {
-    fetch("https://orbitcompute-ai-1.onrender.com/api/dashboard")
+    fetch("http://127.0.0.1:5000/api/dashboard")
       .then((res) => res.json())
      .then((data) => {
   console.log("Dashboard API Data:", data);
@@ -12,6 +13,15 @@ function Dashboard() {
 })
       .catch((err) => console.error(err));
   }, []);
+  useEffect(() => {
+  fetch("http://127.0.0.1:5000/api/satellites")
+    .then((res) => res.json())
+    .then((data) => {
+      console.log("Satellites:", data);
+      setSatellites(data);
+    })
+    .catch((err) => console.error(err));
+}, []);
 
   return (
     <section className="dashboard">
@@ -79,6 +89,37 @@ function Dashboard() {
           )}
         </div>
       </div>
+      <div className="dashboard-card">
+  <h3>🛰 Live Satellites</h3>
+
+  <table className="satellite-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Orbit</th>
+        <th>Status</th>
+        <th>Velocity</th>
+        <th>Altitude</th>
+        <th>Risk</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {satellites.map((sat) => (
+        <tr key={sat.id}>
+          <td>{sat.id}</td>
+          <td>{sat.satellite_name}</td>
+          <td>{sat.orbit_type}</td>
+          <td>{sat.status}</td>
+          <td>{sat.velocity}</td>
+          <td>{sat.altitude} km</td>
+          <td>{sat.collision_risk}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
     </section>
   );
 }
