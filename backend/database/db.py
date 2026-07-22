@@ -79,6 +79,7 @@ def save_detection(
     ))
 
     conn.commit()
+    cleanup_old_detections()
     conn.close()
 
 
@@ -248,3 +249,102 @@ def save_satellite(
 
     conn.commit()
     conn.close()
+
+# -----------------------------
+# Read Detection History
+# -----------------------------
+def get_all_detections():
+    conn = get_connection()
+
+    rows = conn.execute("""
+        SELECT *
+        FROM detection_history
+        ORDER BY id DESC
+        LIMIT 20
+    """).fetchall()
+
+    conn.close()
+
+    return [dict(row) for row in rows]
+
+
+
+# -----------------------------
+# Read Jobs
+# -----------------------------
+def get_all_jobs():
+    conn = get_connection()
+
+    rows = conn.execute("""
+        SELECT *
+        FROM jobs
+        ORDER BY id DESC
+        LIMIT 20
+    """).fetchall()
+
+    conn.close()
+
+    return [dict(row) for row in rows]
+
+
+# -----------------------------
+# Read GPU Status
+# -----------------------------
+def get_gpu_status():
+    conn = get_connection()
+
+    rows = conn.execute("""
+        SELECT *
+        FROM gpu_status
+        ORDER BY id DESC
+        LIMIT 20
+    """).fetchall()
+
+    conn.close()
+
+    return [dict(row) for row in rows]
+
+
+# -----------------------------
+# Read Alerts
+# -----------------------------
+def get_all_alerts():
+    conn = get_connection()
+
+    rows = conn.execute("""
+        SELECT *
+        FROM alerts
+        ORDER BY id DESC
+        LIMIT 20
+    """).fetchall()
+
+    conn.close()
+
+    return [dict(row) for row in rows]
+from datetime import datetime, timedelta
+
+def cleanup_old_detections():
+    conn = get_connection()
+
+    conn.execute("""
+        DELETE FROM detection_history
+        WHERE detected_at < datetime('now','-3 day')
+    """)
+
+    conn.commit()
+    conn.close()
+
+# -----------------------------
+# Total Detection Count
+# -----------------------------
+def get_detection_count():
+    conn = get_connection()
+
+    total = conn.execute("""
+        SELECT COUNT(*) AS total
+        FROM detection_history
+    """).fetchone()["total"]
+
+    conn.close()
+
+    return total

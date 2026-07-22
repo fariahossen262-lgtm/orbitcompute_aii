@@ -1,6 +1,10 @@
 import "./hero.css";
+import { useNavigate } from "react-router-dom";
 
 function Hero() {
+
+  const navigate = useNavigate();
+
   return (
     <section className="hero">
 
@@ -22,7 +26,7 @@ function Hero() {
           Optimizing GPU resources for advanced space missions.
         </p>
 
-        <button>
+        <button onClick={() => navigate("/explore")}>
           Explore System
         </button>
 

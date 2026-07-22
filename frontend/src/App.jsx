@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { Routes, Route } from "react-router-dom";
+
 import galaxy from "./assets/galaxy.jpg";
 import "./App.css";
 
@@ -11,43 +13,25 @@ import Dashboard from "./components/Dashboard";
 import Technology from "./components/Technology";
 import Footer from "./components/Footer";
 import RocketCursor from "./components/RocketCursor";
+import Explore from "./components/Explore";
 
-
-function App() {
-  const [apiStatus, setApiStatus] = useState("Checking...");
-  useEffect(() => {
-  fetch("https://orbitcompute-ai-1.onrender.com/api/health")
-    .then((res) => res.json())
-    .then((data) => {
-      setApiStatus(data.message);
-    })
-    .catch(() => {
-      setApiStatus("Backend Offline");
-    });
-}, []);
-
+function Home({ apiStatus }) {
   return (
-
-    <div
-      className="app"
-      style={{
-        backgroundImage: `url(${galaxy})`,
-      }}
-    >
-
+    <>
       <RocketCursor />
 
       <Navbar />
+
       <p
-  style={{
-    color: "#00ff99",
-    textAlign: "center",
-    fontWeight: "bold",
-    marginTop: "10px",
-  }}
->
-  Backend Status: {apiStatus}
-</p>
+        style={{
+          color: "#00ff99",
+          textAlign: "center",
+          fontWeight: "bold",
+          marginTop: "10px",
+        }}
+      >
+        Backend Status: {apiStatus}
+      </p>
 
       <Hero />
 
@@ -62,13 +46,44 @@ function App() {
       <Technology />
 
       <Footer />
-
-
-    </div>
-
+    </>
   );
-
 }
 
+function App() {
+  const [apiStatus, setApiStatus] = useState("Checking...");
+
+  useEffect(() => {
+    fetch("https://orbitcompute-ai-1.onrender.com/api/health")
+      .then((res) => res.json())
+      .then((data) => {
+        setApiStatus(data.message);
+      })
+      .catch(() => {
+        setApiStatus("Backend Offline");
+      });
+  }, []);
+
+  return (
+    <div
+      className="app"
+      style={{
+        backgroundImage: `url(${galaxy})`,
+      }}
+    >
+      <Routes>
+        <Route
+          path="/"
+          element={<Home apiStatus={apiStatus} />}
+        />
+
+        <Route
+          path="/explore"
+          element={<Explore />}
+        />
+      </Routes>
+    </div>
+  );
+}
 
 export default App;
