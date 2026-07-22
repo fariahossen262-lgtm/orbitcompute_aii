@@ -13,7 +13,7 @@ from routes.gpu import gpu_bp
 from routes.cost import cost_bp
 from routes.cluster import cluster_bp
 from routes.alerts import alerts_bp
-from routes.webcam import webcam_bp
+
 
 app = Flask(__name__)
 init_db()
@@ -32,7 +32,7 @@ app.register_blueprint(alerts_bp)
 app.register_blueprint(gpu_bp)
 app.register_blueprint(cost_bp)
 app.register_blueprint(cluster_bp)
-app.register_blueprint(webcam_bp)
+
 
 if __name__ == "__main__":
     app.run(debug=True)
